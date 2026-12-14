@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <script src="./node_modules/axios/dist/axios.min.js"></script>
+    <script type="module" src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <style>
+      body{background:#f0ecff;} 
+      #add-btn{right:7%;bottom:5%;cursor: pointer;width:70px;line-height:60px;color:white;height:70px;font-size:50px;}
+    </style>
+  </head>
+<body>
+<!-- =========== Alerts ========== -->
+ <div id="success-alert" class="position-fixed bottom-0 end-0 z-2"></div>
+
+
+<!-- Navigation bar -->
+<div class="container">
+  <div class="d-flex justify-content-center">
+   <div class="col-9">
+    <nav class="navbar md:navbar-expand bg-1 shadow rounded-3 pt 3">
+   <div class="container-fluid">
+    <a class="navbar-brand" href="home.html">Tazmeez</a>
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarDrawerLabel">Home</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body mb-2 md:mb-0">
+        <ul class="nav navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"  onclick="profileClicked()">Profile</a>
+          </li>
+        </ul>
+        <!-- Not logged-in user -->
+        <button id="login-btn" class="btn-solid theme-success" data-bs-toggle="dialog" data-bs-target="#login-modal">Login</button>
+        <button id="register-btn" type="button" class="btn-outline theme-success" data-bs-toggle="dialog" data-bs-target="#register-modal">Register</button>
+        <!-- logged-in user -->
+        <div class="d-flex justify-content-end align-items-center" id="logout-div">
+          <img id="nav-userimage" class="rounded-circle" style="width:40px;height:40px;" src="./profile-pics/1.jpg" alt="">
+          <b id="nav-username" class="mx-2">Yarhmm</b>
+          <button onclick="logout()" id="logout-btn" type="button" class="btn-outline theme-danger">Logout</button>
+        </div>
+      </div>
+    </dialog>
+   </div>
+    </nav>
+   </div>
+  </div>
+</div>
+<!-- // Navigation bar // -->
+ <!-- Main content -->
+<div class="container">
+
+  <!-- USER'S Posts -->
+  <div class="row d-flex justify-content-center mt-10">
+   <div class="col-9">
+      <h1>
+        <span id="username-span">Yarob's</span>
+        Post
+      </h1>
+    </div>
+  </div>
+  <!-- Post -->
+  <div class="row d-flex justify-content-center mt-10">
+   <div class="col-9">
+   <!-- Post card  -->
+      <div id="post" class="card shadow my-5">
+      <div class="card-header flex-row align-items-center">
+       <img src="./profile-pics/1.jpg" alt="" class="rounded-circle border border-1 p-1" style="width:40px;height:40px;">
+       <b class="ms-2">@Yarhmm</b>
+      </div>
+      <div class="card-body">
+       <img src="./profile-pics/water-fall.jpg" alt="" class="rounded-3">
+       
+       <h6 class="mt-1" style="color:rgb(193,193,193)">2 min ago</h6>
+
+       <h5>Hello world</h5>
+       
+       <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt ipsa quo vero, obcaecati eveniet laudantium, facilis et expedita, tempore ad architecto totam minima sapiente tenetur blanditiis. Soluta amet ad tempora.</p>
+     
+       <hr>
+
+       <div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pen" viewBox="0 0 16 16">
+         <path d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001m-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708z"/>
+        </svg>
+        <span>(3) comments</span>
+       </div>
+       </div>
+      <!--  comments  -->
+      <div id="comments">
+      <!--  comment  -->
+        <div class="p-3" style="background: rgb(187,187,187);">
+         <!--  profile pic + username  -->
+         <div>
+           <img src="./profile-pics/water-fall.jpg" alt="" class="rounded-circle" style="width: 40px;height: 40px">
+           <b class="ms-2">@Yarhmm</b>
+         </div>
+         <!-- // profile pic + username // -->
+
+         <!--  comment body -->
+         <div>
+
+         </div>
+         <!-- // comment body // -->
+        </div>
+      </div>
+      <!-- // comments // -->
+
+      </div>
+     </div>
+    </div>
+    <!-- // Post // -->
+
+</div>
+ <!-- //Main content// -->
+
+<!--  Modal login  -->
+<dialog class="dialog" id="login-modal">
+
+    <div class="dialog-header">
+        <h5 class="dialog-title">Login</h5>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="dialog">
+        </button>
+    </div>
+
+    <div class="dialog-body">
+        <form>
+          <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">Login</label>
+            <input type="text" class="form-control" id="username-input">
+          </div>
+          <div class="mb-3">
+            <label for="message-text" class="col-form-label">Password</label>
+            <input type="password" class="form-control" id="password-input">
+          </div>
+        </form>
+    </div>
+
+    <div class="dialog-footer">
+        <button type="button"
+                class="btn-solid theme-secondary"
+                data-bs-dismiss="dialog">
+            Close
+        </button>
+
+        <button type="button" class="btn-solid theme-primary" onclick="loginBtnClicked()">Login</button>
+    </div>
+
+</dialog>
+<!-- // Modal login // -->
+
+<!--  Modal register  -->
+<dialog class="dialog" id="register-modal">
+
+    <div class="dialog-header">
+        <h5 class="dialog-title">Register</h5>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="dialog">
+        </button>
+    </div>
+
+    <div class="dialog-body">
+        <form>
+          <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">Name</label>
+            <input type="text" class="form-control" id="register-name-input">
+          </div>
+          <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">User name</label>
+            <input type="text" class="form-control" id="register-username-input">
+          </div>
+          <div class="mb-3">
+            <label for="message-text" class="col-form-label">Password</label>
+            <input type="password" class="form-control" id="register-password-input">
+          </div>
+          <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">Profile Image</label>
+            <input type="file" class="form-control" id="profile-image-input">
+          </div>
+        </form>
+    </div>
+
+    <div class="dialog-footer">
+        <button type="button"
+                class="btn-solid theme-secondary"
+                data-bs-dismiss="dialog">
+            Close
+        </button>
+
+        <button type="button" class="btn-solid theme-primary" onclick="registerBtnClicked()">Register</button>
+    </div>
+
+</dialog>
+<!-- // Modal register // -->
+
+<!--  Modal create-post  -->
+<dialog class="dialog" id="create-post-modal">
+
+    <div class="dialog-header">
+        <h5 class="dialog-title">Create a new post</h5>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="dialog">
+        </button>
+    </div>
+
+    <div class="dialog-body">
+        <form>
+          <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">Title</label>
+            <input type="text" class="form-control" id="create-post-title-input">
+          </div>
+          <div class="mb-3">
+            <textarea name="" id="post-body-input" style="width:100%;height:100px;border-color:rgba(128, 128, 128, 0.456);border-radius:5px;resize:none;">
+
+            </textarea>
+          </div>
+          <div class="mb-3">
+            <label for="recipient-name" class="col-form-label">Image</label>
+            <input type="file" class="form-control" id="post-image-input">
+          </div>
+        </form>
+    </div>
+
+    <div class="dialog-footer">
+        <button type="button"
+                class="btn-solid theme-secondary"
+                data-bs-dismiss="dialog">
+            Close
+        </button>
+
+        <button type="button" class="btn-solid theme-primary" onclick="CreateNewPostClicked()">Create</button>
+    </div>
+
+</dialog>
+<!-- // Modal create-post // -->
+</body>
+<script src="./template.js"></script>
+<script>
+    const urlParams = new URLSearchParams(window.location.search)
+    const id = urlParams.get("postId")
+
+    getPost()
+
+    function getPost() {
+
+      axios.get(`${baseUrl}/posts/${id}`)
+      .then(response => {
+
+        const post = response.data.data
+        const comments = post.comments
+        const author = post.author
+
+        document.getElementById("username-span").innerHTML = author.username
+
+        let postTitle = ""
+        if(postTitle != null)
+       { 
+         postTitle = post.title
+       }
+
+      let commentsContent = ``
+      for (comment of comments){
+        commentsContent += 
+        `
+        <div class="p-3" style="background: rgb(220,220,220);">
+         <div>
+           <img src="${comment.author.profile_image}" alt="" class="rounded-circle" style="width: 40px;height: 40px">
+           <b class="ms-2">@${comment.author.username}</b>
+         </div>
+
+         <div>
+           ${comment.body}
+         </div>
+         
+        </div>
+        `
+      }
+      
+
+        const postContent = 
+        `
+          <div class="card-header flex-row align-items-center">
+            <img src="${author.profile_image}" alt="" class="rounded-circle border border-1 p-1" style="width:40px;height:40px;">
+            <b class="ms-2">@${author.username}</b>
+          </div>
+          <div class="card-body">
+            <img src="${post.image}" alt="" class="rounded-3">
+       
+             <h6 class="mt-1" style="color:rgb(193,193,193)">${post.created_at}</h6>
+
+             <h5>${post.title}</h5>
+       
+             <p>${post.body}</p>
+     
+            <hr>
+
+          <div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pen" viewBox="0 0 16 16">
+           <path d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001m-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708z"/>
+          </svg>
+          <span>(${post.comments_count}) comments</span>
+          <span id="post-tags-${post.id}">
+
+          </span> 
+        </div>
+
+        <div id="comments">
+          ${commentsContent}
+        </div>
+
+        <div id="add-comment-post" class="input-group mb-3" id="add-comment-div">
+          <input id="comment-input" type="text" placeholder="add your comment here ..." class="form-control">
+          <button onclick="createCommentclocked()" class="btn btn-outline theme-primary" type="button">Send</button>
+        </div>
+
+        </div>
+        `
+
+      document.getElementById("post").innerHTML = postContent
+      })
+    }
+
+
+  setupUI()
+
+  function createCommentclocked(){
+    let commentBody = document.getElementById("comment-input").value
+    let params = {
+      "body": commentBody
+    }
+    let token = localStorage.getItem("token")
+    let url = `${baseUrl}/posts/${id}/comments`
+    
+    axios.post(url , params, {
+      headers: {
+        "authorization": `Bearer ${token}`
+      }
+    })
+    .then((response) => {
+      console.log(response.data)
+      showSuccessAlert("the comment has been created successfully", "success")
+      getPost()
+    }).catch((error)  => {
+      const errorMessage = error.response.data.message
+      showSuccessAlert(errorMessage, "danger")
+    })
+  }
+</script>
+</html>
